@@ -3,7 +3,7 @@ title: "MFI Indicator: volume oscillator for precise entry and reversal timing"
 description: "Money Flow Index breakdown: how volume complements RSI, flow calculation, divergence signals for early reversal detection, and adaptive crypto levels."
 pubDate: '2026-12-10'
 category: 'compass'
-draft: true
+draft: false
 ---
 
 ## Introduction
