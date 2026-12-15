@@ -1,9 +1,9 @@
 ---
 title: "MFI Indicator: volume oscillator for precise entry and reversal timing"
 description: "Money Flow Index breakdown: how volume complements RSI, flow calculation, divergence signals for early reversal detection, and adaptive crypto levels."
-pubDate: '2026-12-13'
+pubDate: '2026-12-15'
 category: 'compass'
-draft: false
+draft: true
 ---
 
 ## Introduction
@@ -112,7 +112,7 @@ MFI at this stage is the third filter. It does not define context (that is Keltn
 
 ## Why MFI Is Better Suited for Crypto Than Equities
 
-In traditional equities, volume is a relatively stable metric. In crypto, it changes exponentially: during panic events, volume can increase 10–50× compared to a normal day.
+In traditional equities, volume is a relatively stable metric. In crypto, it changes exponentially: during panic events, volume can increase significantly compared to a normal day.
 
 This makes MFI in crypto more sensitive to extremes. Levels 80/20 work reliably in equities; in crypto, MFI may spend more time beyond these levels.
 
