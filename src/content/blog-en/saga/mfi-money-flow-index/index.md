@@ -1,9 +1,9 @@
 ---
 title: "MFI Indicator: volume oscillator for precise entry and reversal timing"
 description: "Money Flow Index breakdown: how volume complements RSI, flow calculation, divergence signals for early reversal detection, and adaptive crypto levels."
-pubDate: '2026-12-15'
+pubDate: '2026-12-17'
 category: 'compass'
-draft: true
+draft: false
 ---
 
 ## Introduction
@@ -29,6 +29,8 @@ For each candle, the arithmetic mean of high, low, and close is calculated:
 ```
 typical_price = (high + low + close) / 3
 ```
+
+where high, low, close are the candle prices for the period.
 
 This is not a simple closing-price average — it accounts for the full candle range.
 
@@ -143,3 +145,7 @@ Yes, MFI works independently for finding divergences and overbought/oversold zon
 **Why use 85/15 levels for crypto?**
 
 Crypto markets have more extreme volume spikes. MFI frequently exceeds 80 and drops below 20 on short timeframes without a subsequent reversal. Levels 85/15 reduce false signal frequency while maintaining sensitivity to genuine reversals.
+
+**What are the typical mistakes when working with MFI?**
+
+The most common is trading on MFI alone without confirmation from other indicators. MFI shows capital pressure but does not define trend context. The second mistake is using 80/20 levels on short timeframes (below 1 hour), where volume spikes create noise. The third is treating divergence as a guaranteed signal without price confirmation.
