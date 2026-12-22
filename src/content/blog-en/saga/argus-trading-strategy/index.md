@@ -6,6 +6,8 @@ category: 'forge'
 draft: false
 ---
 
+## Introduction
+
 Each indicator in this series was examined separately: Keltner, Bollinger, RSI, ADX, and Vortex. On their own, they describe different market properties — volatility, statistical deviation, momentum, trend strength, and directional flow. Value emerges when these measurements are arranged into a single hierarchy.
 
 ARGUS 5.3 is an MTF strategy in which each indicator works on its own timeframe and performs exactly one function. Entry is built on four indicators and four timeframes, while exit relies on a combined channel on the 1-minute chart. Below is the full assembly.

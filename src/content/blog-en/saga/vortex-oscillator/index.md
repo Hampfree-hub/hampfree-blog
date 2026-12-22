@@ -6,6 +6,8 @@ category: 'compass'
 draft: false
 ---
 
+## Introduction
+
 The Vortex indicator is the youngest tool in the set of indicators examined in this series. While Keltner, Bollinger, RSI, and ADX appeared in the 1970s and 1980s, Vortex was introduced in January 2010. Its task is not to measure volatility or trend strength, but to capture the moment when the directional flow of price shifts.
 
 That is why, in the system, Vortex serves as the entry trigger on the 5-minute timeframe. It does not define context and does not filter ranges — it confirms that previous conditions have materialized into a specific move.

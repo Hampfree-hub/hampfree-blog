@@ -6,6 +6,8 @@ category: 'compass'
 draft: false
 ---
 
+## Introduction
+
 The Relative Strength Index (RSI) is one of the most widely used indicators in a trader's toolkit. Its simplicity and visual clarity have made it a de facto standard for measuring momentum. Yet this popularity creates the primary trap: traders interpret values below 30 as buy signals, ignoring the trend context.
 
 In the system, RSI is used not as a standalone signal but as a momentum filter on the 30-minute timeframe. A value below 30 confirms that the downward movement has sufficient strength for opening a position, but does not determine direction — that role belongs to the [Keltner Channel](/en/saga/keltner-channel/) on the 1-hour chart.

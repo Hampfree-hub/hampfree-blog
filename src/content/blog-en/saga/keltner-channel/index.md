@@ -6,6 +6,8 @@ category: 'compass'
 draft: false
 ---
 
+## Introduction
+
 Traders transitioning from moving average-based indicators often confuse the Keltner Channel with Bollinger Bands. Both tools draw three lines around price, both respond to volatility, and both are used to identify overbought and oversold zones. The difference lies in the mathematics.
 
 The Keltner Channel uses the Average True Range (ATR) to measure volatility. Bollinger Bands use the standard deviation of price from a moving average. In crypto markets, where volatility changes exponentially, the ATR approach proves more responsive.

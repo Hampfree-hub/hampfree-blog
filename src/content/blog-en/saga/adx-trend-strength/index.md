@@ -6,6 +6,8 @@ category: 'compass'
 draft: false
 ---
 
+## Introduction
+
 Traders using oscillators to determine trend direction often face one problem: indicators work well in trends but generate false signals in sideways movement. RSI shows overbought conditions on both falling and rising markets. MACD crosses the zero line in both trends and ranges. You need a tool that measures not direction, but strength.
 
 The Average Directional Index (ADX) was created for this purpose. It does not tell you where price will go — it tells you how strongly price is moving in the current direction. In trading practice, ADX performs a critical function: filtering out periods without an expressed trend and leaving only moments when the move is strong enough for position entry.

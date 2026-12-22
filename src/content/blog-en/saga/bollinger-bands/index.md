@@ -6,6 +6,8 @@ category: 'compass'
 draft: false
 ---
 
+## Introduction
+
 Traders who have studied technical indicators often encounter Bollinger Bands as their first volatility tool. Developed by John Bollinger in the 1980s, they remain the most widely recognized volatility indicator. Yet their primary function — identifying exit zones through channel convergence — is frequently overlooked in favor of the more popular squeeze strategy.
 
 Bollinger Bands show how far prices deviate from the average value. When prices move consistently in one direction, the bands widen. When prices consolidate, the bands narrow. This makes them a useful tool for measuring current volatility, not for predicting direction.

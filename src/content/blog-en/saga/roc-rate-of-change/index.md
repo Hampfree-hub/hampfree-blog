@@ -6,6 +6,8 @@ category: 'compass'
 draft: false
 ---
 
+## Introduction
+
 Rate of Change (ROC) is one of the foundational momentum indicators. It shows how much price has changed, in percent, over a chosen number of periods. Unlike RSI and MFI, ROC is not bounded by a fixed range: its centre is the zero line, and its amplitude depends on the asset and the timeframe.
 
 That is both a strength and a weakness. ROC does not squeeze the picture into a 0–100 scale, so it is equally sensitive to a weak reversal and to a strong trend. But it has no universal overbought levels — thresholds have to be tuned to the specific instrument.

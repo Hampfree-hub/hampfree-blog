@@ -6,6 +6,8 @@ category: 'forge'
 draft: false
 ---
 
+## Introduction
+
 Historically, the value of information was determined by its verifiability. In the era of early maritime navigation, survival favored those who relied on rigorous ship logs and verified signals, rather than coastal rumors. In the modern digital landscape, this principle remains unchanged: only structured data holds true significance. 
 
 FÉLAG acts as an information harbor. The project filters out speculative noise, keeping the focus strictly on architectural logic, backtesting results, and risk management frameworks.
