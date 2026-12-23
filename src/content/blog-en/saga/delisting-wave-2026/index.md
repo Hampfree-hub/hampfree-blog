@@ -1,9 +1,8 @@
 ---
 title: "The 2026 Delisting Wave: −36% P&L vs −3% BTC — a Loss Postmortem"
 description: "A 2026 delisting wave postmortem: why strategy P&L is −36.01% against BTC at −3.01%, how index-price liquidation works, and what the top-1000 filter removes."
-pubDate: '2026-12-22'
+pubDate: '2026-12-23'
 category: 'logbook'
-categories: ['logbook', 'compass']
 draft: true
 ---
 
@@ -74,6 +73,8 @@ The contribution of an individual trade to the cumulative P&L is calculated as: 
 
 Public platform statistics (tradermake.money) for the window: 3 profitable months out of 5, 24% recovered from the low. This does not cancel the gap against the benchmark, but it shows the shape of the curve: drawdown and partial recovery, not a monotonic decline.
 
+![Cumulative profit over 90 days: 3 profitable months out of 5, 25% recovered from the lowest point](./assets/Cumulative\ 90\ en.png)
+
 ## What has already been done
 
 **Top-1000 CoinMarketCap filter.** Removes the transitional pool — assets outside the top-1000 where delisting is the base scenario. LYN, AEON, and BLAST all fall into this pool.
@@ -134,7 +135,7 @@ Because 5x leverage multiplies the price move: −67.96% × 5 = −339.8%. The l
 
 **Does the top-1000 filter solve the delisting problem entirely?**
 
-No. The filter removes the transitional pool — assets outside the top-1000 where delisting is the base scenario. It does not remove the risk of a delisting of a top-1000 asset, nor the risk of a strategy logic decay.
+Not entirely. The filter removes the transitional pool — assets outside the top-1000 where delisting is the base scenario. It does not remove the risk of a delisting of a top-1000 asset, nor the risk of a strategy logic decay.
 
 **Why were the MRC bots closed manually rather than counted as a delisting?**
 
