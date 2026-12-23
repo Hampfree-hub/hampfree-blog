@@ -12,7 +12,7 @@ Rate of Change (ROC) is one of the foundational momentum indicators. It shows ho
 
 That is both a strength and a weakness. ROC does not squeeze the picture into a 0–100 scale, so it is equally sensitive to a weak reversal and to a strong trend. But it has no universal overbought levels — thresholds have to be tuned to the specific instrument.
 
-In the system, ROC(14) on the 15-minute timeframe holds the position of the third filter: between the 1h context and the 5m trigger. The indicator answers whether price momentum has turned, not where price will go next.
+In a layered system, ROC(14) can serve as a momentum filter on a lower timeframe. The indicator answers whether the rate of price change has turned, not where price will go next.
 
 ## Calculation
 
@@ -30,7 +30,7 @@ An equivalent form gives the same result:
 roc = (close / close_n - 1) * 100
 ```
 
-The period n sets the comparison depth. The system uses a period of 14 — the same as RSI, ADX, MFI, and Vortex, which makes signals across timeframes easier to compare.
+The period n sets the comparison depth. Most implementations use a period of 14 — the same as RSI, ADX, MFI, and Vortex, which makes signals across timeframes easier to compare.
 
 ### Worked example
 
@@ -76,24 +76,23 @@ Divergence between price and ROC shows a gap between the direction of the move a
 
 ROC divergence is considered an early signal: the rate of price change turns before price itself. But an early signal is not a guarantee. Divergence can form several times in a row before the move actually reverses. That is why the system treats it as a reason to check, not as a standalone reason to enter.
 
-## How ROC Works in the System
+## The Role of ROC in a Layered System
 
-In the multi-layer entry system, ROC(14) on the 15-minute timeframe acts as the momentum filter. The check order is:
+ROC is a fast momentum filter on a lower timeframe. It does not smooth movement and measures the rate of price change directly, so it is convenient for checking whether the speed of a decline or a rally has turned.
 
-1. **1h — Bollinger Bands:** price below the lower band — oversold context. See [Bollinger Bands](/en/saga/bollinger-bands/).
-2. **30m — MFI(14):** value below 20 — selling pressure confirmed by volume. See [MFI indicator](/en/saga/mfi-money-flow-index/).
-3. **15m — ROC(14):** value above zero — the rate of price change has turned upward. This is the third filter, between context and trigger.
-4. **5m — RSI(14):** value below 30 — momentum confirmed, entry condition met. See [RSI](/en/saga/rsi-indicator/).
+In a layered system, indicators are assigned roles: the higher timeframe sets the oversold or overbought context (for example, [Bollinger Bands](/en/saga/bollinger-bands/) or the [Keltner Channel](/en/saga/keltner-channel/)), the middle one provides volume or price confirmation ([MFI](/en/saga/mfi-money-flow-index/), [RSI](/en/saga/rsi-indicator/)), and the lower one serves as an entry trigger ([Vortex](/en/saga/vortex-oscillator/), [RSI](/en/saga/rsi-indicator/)). ROC is used specifically as the momentum filter.
 
-The condition for ROC at the third step:
+The condition for ROC as a filter:
 
 ```
-roc(14) > 0 on 15m
+roc(14) > 0
 ```
 
 A positive value means price has risen relative to its value 14 candles ago — the downward momentum has slowed or flipped upward. If ROC stays negative, the speed of the decline persists and the signal is ignored.
 
-At this stage ROC does not define context (that is Bollinger's job) and does not confirm volume (that is MFI's job). It answers only one question: has the speed of the move turned. Because the checks are sequential, each next filter is evaluated only after the previous one has passed.
+ROC does not define the higher-timeframe context and does not confirm volume — those are jobs for other layers of the system. It answers only one question: has the speed of the move turned. Because the checks are sequential, each next filter is evaluated only after the previous one has passed.
+
+The specific configuration of the layered system — timeframes, parameters, and verification order — is covered in a separate article.
 
 ## ROC in Crypto Markets
 
@@ -101,7 +100,7 @@ Crypto markets move faster than traditional ones, and that affects how ROC behav
 
 - **Base effect.** ROC compares the current price with the price n periods ago. If the base sits at a local extreme, the indicator produces a sharp spike even when the move itself was moderate. A single ROC peak is therefore not always trend acceleration.
 - **No fixed levels.** A value of +15% can be ordinary noise for one asset and an extreme for another. Overbought and oversold thresholds are chosen from the historical distribution of ROC for that instrument.
-- **Noise on lower timeframes.** On a 5-minute chart ROC often crosses the zero line without any subsequent move. That is why the system uses ROC on 15m, not on 5m.
+- **Noise on lower timeframes.** On a 5-minute chart ROC often crosses the zero line without any subsequent move. That is why a ROC signal is checked on a higher timeframe or confirmed by another layer of the system.
 - **The period matters.** A short period makes ROC sensitive to individual candles; a long one smooths momentum but lags.
 
 Adaptation for crypto: period 14 as a compromise between sensitivity and noise, threshold testing on historical data before use, and mandatory confirmation of the signal on a lower timeframe.
@@ -112,7 +111,7 @@ Investing in cryptocurrencies and related instruments involves risks. Technical 
 
 ## Summary
 
-ROC measures the rate of price change in percent and has no fixed range. In the system, ROC(14) on 15m is the third filter: after the Bollinger context on 1h and volume confirmation from MFI on 30m, it checks whether momentum has turned upward. The indicator's primary signal is divergence, but because of the base effect and the absence of universal levels, ROC needs confirmation from other filters.
+ROC measures the rate of price change in percent and has no fixed range. In a layered system, ROC(14) serves as the momentum filter: after the higher-timeframe context and volume confirmation, it checks whether the rate of the move has turned. The indicator's primary signal is divergence, but because of the base effect and the absence of universal levels, ROC needs confirmation from other filters.
 
 ## FAQ
 
@@ -126,7 +125,7 @@ ROC's range is unbounded: the value depends on the asset's volatility and the ch
 
 **Can ROC be used without other indicators?**
 
-ROC can be used on its own to gauge momentum and find divergences. However, it does not define trend context and does not confirm volume, so in a system it is more effective as one of the filters in a sequential check.
+ROC can be used on its own to gauge momentum and find divergences. However, it does not define trend context and does not confirm volume, so in a layered system it is more effective as one of the filters in a sequential check.
 
 **What is the base effect in ROC?**
 

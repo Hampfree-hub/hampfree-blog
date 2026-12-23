@@ -91,26 +91,23 @@ Divergence between price and MFI is the indicator's most reliable signal.
 
 Unlike RSI, MFI divergence is considered more significant because volume is a harder metric to manipulate. Price can be moved by large players, but volume reflects actual transactions.
 
-## How MFI Works in the System
+## The Role of MFI in a Layered System
 
-In the trading system, MFI serves as an entry confirmation filter. Parameters: period = 14, overbought/oversold levels = 80/20.
+MFI serves as a volume-confirmation filter. Default parameters: period = 14, overbought/oversold levels = 80/20.
 
-Entry condition:
+The condition for MFI as a filter:
 
 ```
-mfi < 20 AND price < KC_LOWER(20, 2) AND rsi < 30
+mfi(14) < 20
 ```
 
-MFI below 20 — asset in oversold territory, confirmed by volume. This strengthens the signal from RSI and Keltner because MFI shows: the oversold condition is not only price-based but volume-backed. Capital actively sold, and this was not a false breakdown.
+MFI below 20 — asset in oversold territory, confirmed by volume. This strengthens the signal from price indicators: MFI shows that the oversold condition is not only price-based but volume-backed. Capital actively sold, and this was not a false breakdown.
 
-Verification order in the system:
+In a layered system, indicators are assigned roles: the higher timeframe sets the oversold or overbought context (for example, [Bollinger Bands](/en/saga/bollinger-bands/) or the [Keltner Channel](/en/saga/keltner-channel/)), the middle one provides volume or momentum confirmation ([MFI](/en/saga/mfi-money-flow-index/), [ROC](/en/saga/roc-rate-of-change/)), and the lower one serves as an entry trigger ([RSI](/en/saga/rsi-indicator/), [Vortex](/en/saga/vortex-oscillator/)). MFI is used specifically as the volume filter.
 
-1. **1h Keltner:** price below lower band — oversold context established.
-2. **30m RSI:** value below 30 — price momentum confirmed.
-3. **5m MFI:** value below 20 — volume pressure confirmed.
-4. **5m Vortex:** VI+ crosses above VI- — entry trigger fires.
+MFI does not define the higher-timeframe context and does not measure price momentum — those are jobs for other layers of the system. It confirms that the oversold condition set by price has volume backing.
 
-MFI at this stage is the third filter. It does not define context (that is Keltner's role) and does not measure price momentum (that is RSI's role). It confirms: the oversold condition set by price has volume backing.
+The specific configuration of the layered system — timeframes, parameters, and verification order — is covered in a separate article.
 
 ## Why MFI Is Better Suited for Crypto Than Equities
 
@@ -126,7 +123,7 @@ Investing in cryptocurrencies and related instruments involves risks. Technical 
 
 ## Summary
 
-MFI is a volume oscillator that measures capital pressure, not just the speed of price change. In the system, it works as a confirmation filter: when RSI and Keltner point to oversold conditions, MFI confirms the move has volume justification. MFI's primary signal is divergence between price and the indicator, which in crypto requires adaptive levels (85/15) due to extreme volume volatility.
+MFI is a volume oscillator that measures capital pressure, not just the speed of price change. In a layered system, it works as a volume-confirmation filter: when price indicators point to oversold or overbought conditions, MFI checks whether the move is backed by capital. MFI's primary signal is divergence between price and the indicator, which in crypto requires adaptive levels (85/15) due to extreme volume volatility.
 
 ## FAQ
 
@@ -140,7 +137,7 @@ Not always earlier, but more reliably. MFI accounts for volume, which exhausts b
 
 **Can MFI be used without other indicators?**
 
-Yes, MFI works independently for finding divergences and overbought/oversold zones. However, in a system it is more effective as a confirmation filter — it does not define trend context and does not provide precise entry timing.
+Yes, MFI works independently for finding divergences and overbought/oversold zones. However, in a layered system it is more effective as a confirmation filter — it does not define trend context and does not provide precise entry timing.
 
 **Why use 85/15 levels for crypto?**
 
