@@ -28,7 +28,7 @@ The context of the test run matters for an honest reading of the statistics. The
 
 All three assets are outside the CoinMarketCap top-1000. This is the transitional pool: old listings with thin liquidity and degraded volume, where a delisting is the base scenario rather than an anomaly.
 
-BLAST was already covered in October 2026 in a publication by the [VelesCommunityRu](https://t.me/VelesCommunityRu/230358/1226127) community. At the time the event looked like an isolated incident. It is now clear that it was the first wave: LYN and AEON followed.
+BLAST was already covered in October 2026 in a publication by the VelesCommunityRu community. At the time the event looked like an isolated incident. It is now clear that it was the first wave: LYN and AEON followed.
 
 ### Logic decay: endogenous shock
 
@@ -41,10 +41,10 @@ The MRC case is not a delisting. There was no external event: the indicator logi
 
 ### Wave context
 
-- Binance Alpha removed LYN and AEON, citing "non-compliance with standards".
-- Bybit switched off a batch of perps in December: 11, 17, and 23 December.
-- BingX removed 34 spot pairs on 18 December.
-- BLAST was cleaned in a wave: Bybit — perp on 4 October, spot on 13 October; KuCoin — 16 October.
+- Major platforms removed LYN and AEON, citing "non-compliance with standards".
+- Other platforms switched off a batch of perps in December: 11, 17, and 23 December.
+- One platform removed 34 spot pairs on 18 December.
+- BLAST was cleaned in a wave: perp on one platform — 4 October, spot there — 13 October; on another platform — 16 October.
 
 This is a systematic cleanup of dead listings in 2026, not isolated bad luck. The announcement-to-execution windows fit one to two days, and the cleanups run synchronously across several exchanges.
 
