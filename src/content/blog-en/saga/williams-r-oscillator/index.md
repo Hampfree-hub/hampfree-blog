@@ -1,6 +1,6 @@
 ---
-title: "Williams %R: momentum oscillator for precise entry timing"
-description: "Williams %R breakdown: a range oscillator for divergence detection and precise entry timing, integrated into a layered system with Bollinger Bands, MFI, and ROC"
+title: "Williams %R: range oscillator for precise entry timing in crypto"
+description: "Williams %R breakdown: a range oscillator for divergence detection and precise entry timing, and how it works as a fast confirmation filter in a layered system"
 pubDate: '2026-12-23'
 category: 'compass'
 draft: true
@@ -8,15 +8,15 @@ draft: true
 
 ## Introduction
 
-In the series of technical indicator articles, trend filters (Keltner Channel), price oscillators (RSI, Vortex, ADX), volatility bands (Bollinger Bands), volume tools (MFI), and momentum indicators (ROC) have been covered. But there is a class of oscillators that combines price range with closing position — and provides more precise entry timing than any of these tools in isolation.
+In the series of technical indicator articles, trend filters (Keltner Channel), price oscillators (RSI, Vortex, ADX), volatility bands (Bollinger Bands), volume tools (MFI), and momentum indicators (ROC) have been covered. But there is a class of oscillators that combines price range with closing position — and reacts to a range shift earlier than smoothed indicators.
 
-This class is range oscillators. The most well-known is Williams %R, developed by Larry Williams in 1987.
+This class is range oscillators. The most well-known is Williams %R, developed by Larry Williams in 1973.
 
 Williams %R measures where the current closing price sits relative to the high–low range over a chosen period. Unlike RSI, which shows the speed of price change, Williams %R answers the question: "Is price near the top or bottom of its recent range?"
 
 ## History and Calculation
 
-Williams %R was developed by Larry Williams — a trader and author of *How I Made $1,000,000, Lost $1,000,000* (1984). The indicator was introduced as part of the Stochastic Oscillator system but later became widely used independently under the name "Williams %R" or "WILLIAMS_R."
+Williams %R was developed by Larry Williams and published in 1973 in *How I Made $1,000,000 Trading Commodities Last Year*. The indicator builds on the idea behind George Lane's Stochastic Oscillator — where the close sits within the high–low range — but on an inverted scale from 0 to -100. Over time, Williams %R became widely used independently under the name "Williams %R" or "WILLIAMS_R."
 
 It is a range-position oscillator: it shows where the close sits relative to the extremes over a period. If the close is near the maximum, the indicator approaches zero. If near the minimum, it approaches −100.
 
@@ -103,43 +103,40 @@ Divergence between price and Williams %R is the indicator's most reliable signal
 
 Williams %R divergence is considered an earlier signal than RSI divergence because Williams %R does not smooth changes. It reacts to range narrowing instantly, while RSI may hold an overbought value for several more periods.
 
-## How Williams %R Works in the System
+## The Role of Williams %R in a Layered System
 
-In the multi-layer entry system, Williams %R(14) on the 15-minute timeframe acts as the third filter: between the 1h context and the 5m trigger.
+Williams %R is a fast confirmation filter on a lower timeframe. It does not smooth movement and shows where the close sits relative to the range extremes, so it is convenient for checking whether price movement has been exhausted to the downside or upside.
 
-Verification order in the system:
+In a layered system, indicators are assigned roles: the higher timeframe sets the oversold or overbought context (for example, [Bollinger Bands](/en/saga/bollinger-bands/) or the [Keltner Channel](/en/saga/keltner-channel/)), the middle one provides volume or momentum confirmation ([MFI](/en/saga/mfi-money-flow-index/), [ROC](/en/saga/roc-rate-of-change/)), and the lower one serves as an entry trigger ([RSI](/en/saga/rsi-indicator/), Williams %R). Williams %R is used specifically as the lower filter.
 
-1. **1h — Bollinger Bands:** price below the lower band — oversold context. See [Bollinger Bands](/en/saga/bollinger-bands/).
-2. **30m — MFI(14):** value below 20 — selling pressure confirmed by volume. See [MFI indicator](/en/saga/mfi-money-flow-index/).
-3. **15m — Williams %R(14):** value below −80 — price in the bottom 20% of its range. This is the third filter, between context and trigger.
-4. **5m — RSI(14):** value below 30 — momentum confirmed, entry condition met. See [RSI](/en/saga/rsi-indicator/).
-
-The condition for Williams %R at the third step:
+The condition for Williams %R as a filter:
 
 ```
-williams_r(14) < -80 on 15m
+williams_r(14) < -80
 ```
 
-A value below −80 means the price is in the bottom 20% of its 14-period range. This is not a buy signal — it is a signal that price has reached a statistical extreme relative to recent movement.
+A value below -80 means the price is in the bottom 20% of its 14-period range. This is not a buy signal — it is a signal that price has reached a statistical extreme relative to recent movement.
 
-At this stage Williams %R does not define context (that is Bollinger's job) and does not confirm volume (that is MFI's job). It answers only one question: is price in an extreme zone of the range. Because the checks are sequential, each next filter is evaluated only after the previous one has passed.
+Williams %R does not define the higher-timeframe context and does not confirm volume — those are jobs for other layers of the system. It answers only one question: is price in an extreme zone of the range. Because the checks are sequential, each next filter is evaluated only after the previous one has passed.
+
+The specific configuration of the layered system — timeframes, parameters, and verification order — is covered in a separate article.
 
 ### Difference from Stochastic Oscillator
 
-Williams %R is mathematically related to the Stochastic Oscillator (Stoch) but uses a different scale. Stoch normalises to 0–100, Williams %R to 0 to −100. The Stoch formula uses an average over K periods; Williams %R does not.
+Williams %R is mathematically related to the Stochastic Oscillator (Stoch) but uses a different scale. Stoch normalises to 0–100, Williams %R to 0 to -100. The Stoch formula uses an average over K periods; Williams %R does not.
 
-In the system, Stoch often requires a 5-period fast line and a 3-period slow line. Williams %R works with a single parameter — a period of 14 — which simplifies tuning.
+Stoch often requires a 5-period fast line and a 3-period slow line. Williams %R works with a single parameter — a period of 14 — which simplifies tuning.
 
 ## Williams %R in Crypto Markets
 
 Crypto markets move faster than traditional ones, and that affects how Williams %R behaves:
 
-- **Frequent extremes.** On crypto markets, Williams %R may spend more time beyond −80/−20 than on equities. Sharp moves create extremes that do not always lead to reversals.
-- **No fixed levels.** A value of −85 can be ordinary noise for one asset and an entry signal for another. Thresholds are selected from the historical distribution of Williams %R for the specific instrument.
-- **Noise on lower timeframes.** On a 5-minute chart, Williams %R often crosses −80 without any subsequent move. That is why the system uses Williams %R on 15m, not on 5m.
-- **The period matters.** A short period makes Williams %R sensitive to individual candles; a long one smooths momentum but lags.
+- **Extremes persist.** On crypto markets, a trend impulse keeps Williams %R near zero or near -100 longer than on equities: the indicator can stay in the upper or lower zone for weeks. A cross of -80 in such a phase is not a reversal but a sign of strong momentum.
+- **Levels are conditional.** A value of -85 can be ordinary noise for a liquid asset and the edge of the range for a thin altcoin. The -80/-20 thresholds are calibrated against the historical distribution of Williams %R for the specific pair.
+- **Lower timeframes are noisy.** On a 1-minute chart, Williams %R crosses -80 and -20 on every pullback. That is why the indicator is used as a lower confirmation filter: a signal is accepted only after checking the higher-timeframe context.
+- **The period sets the character.** A short period (5–7) makes Williams %R sensitive to individual candles; a long one (20–28) smooths noise but lags in reacting to a reversal.
 
-Adaptation for crypto: period 14 as a compromise between sensitivity and noise, threshold testing on historical data before use, and mandatory confirmation of the signal on a lower timeframe.
+Adaptation for crypto: period 14 remains the working choice for most pairs, thresholds are checked against the instrument's history, and the signal is confirmed by higher-timeframe context.
 
 ## Risks
 
@@ -147,7 +144,7 @@ Investing in cryptocurrencies and related instruments involves risks. Technical 
 
 ## Summary
 
-Williams %R is a range oscillator that measures where the close sits relative to the high–low range over a chosen period. In the system, it works as the third filter on 15m: after the Bollinger context on 1h and volume confirmation from MFI on 30m, it checks whether price is in a statistical extreme. Williams %R's primary signal is divergence, but because of frequent extremes on crypto markets, it needs confirmation from other filters.
+Williams %R is a range oscillator that measures where the close sits relative to the high–low range over a chosen period. In a layered system, it acts as the lower confirmation filter: it shows that price has reached a statistical extreme but does not define the trend and does not confirm volume. Williams %R's primary standalone signal is divergence; because extremes on crypto markets are frequent and persistent, the indicator needs confirmation from other layers of the system.
 
 ## FAQ
 
@@ -161,7 +158,7 @@ The minus sign is a quirk of Larry Williams' formula. He designed it so that −
 
 **Can Williams %R be used without other indicators?**
 
-Williams %R can be used on its own to find extremes and divergences. However, it does not define trend context and does not confirm volume, so in a system it is more effective as one of the filters in a sequential check.
+Williams %R can be used on its own to find extremes and divergences. However, it does not define trend context and does not confirm volume, so in a layered system it is more effective as one of the filters in a sequential check.
 
 **What is Williams %R divergence and how to read it?**
 
@@ -169,4 +166,4 @@ Divergence is a gap between price direction and indicator direction. Bullish div
 
 **What are the typical mistakes when working with Williams %R?**
 
-The most common is trading on Williams %R alone without context and volume confirmation. The second is reading every cross of −80 or −20 as an entry signal. On crypto markets, the indicator may spend significant time in extreme zones without a subsequent reversal. The third is using Williams %R on too short a timeframe, where the indicator is noisy and often crosses levels without a subsequent move.
+The most common is reading every cross of −80 or −20 as an entry signal: on crypto markets the indicator can stay in an extreme zone for a long time while the trend continues. The second is using Williams %R without higher-timeframe context and volume confirmation. The third is picking thresholds by eye: for thin assets, the −80/−20 levels should be calibrated against the historical distribution. The fourth is expecting Williams %R to forecast direction on its own: it measures position within the range, not the trend.
