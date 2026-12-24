@@ -1,9 +1,9 @@
 ---
 title: "The 2026 Delisting Wave: −34.9% P&L vs +6.6% BTC — a Loss Postmortem"
 description: "A 2026 delisting wave postmortem: why strategy P&L is −34.90% against BTC at +6.64%, how index-price liquidation works, and what the top-1000 filter removes."
-pubDate: '2026-12-23'
+pubDate: '2026-12-24'
 category: 'logbook'
-draft: true
+draft: false
 ---
 
 ## Introduction
