@@ -97,11 +97,11 @@ Public platform statistics (tradermake.money) for the window: 3 profitable month
 
 Monitoring checklist for the transitional pool:
 
-- [ ] The asset is absent from exchange Earn or margin products
-- [ ] Volume and order-book depth decline for several weeks in a row
-- [ ] A delisting or status-change announcement appeared
-- [ ] Similar cleanups run on other exchanges in the same dates
-- [ ] Leverage on the instrument was reduced or margin was restricted
+[ ] The asset is absent from exchange Earn or margin products  
+[ ] Volume and order-book depth decline for several weeks in a row  
+[ ] A delisting or status-change announcement appeared  
+[ ] Similar cleanups run on other exchanges in the same dates  
+[ ] Leverage on the instrument was reduced or margin was restricted
 
 Indicator diagnostics of a dying asset rest on the same logic. Channel compression and volatility loss are visible in [Bollinger Bands](/en/saga/bollinger-bands/), volume outflow in [MFI](/en/saga/mfi-money-flow-index/), fading momentum in [ROC](/en/saga/roc-rate-of-change/), and sticking near the lower range boundary in [Williams %R](/en/saga/williams-r-oscillator/). None of these indicators predicts a delisting, but together they show that an asset has stopped being alive long before the announcement.
 
