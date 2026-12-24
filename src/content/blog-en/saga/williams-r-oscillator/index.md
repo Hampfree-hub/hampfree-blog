@@ -91,7 +91,7 @@ RSI < 30 means oversold. Williams %R < −80 means oversold. RSI > 70 means over
 
 Williams %R is also more sensitive to individual candles. RSI smooths changes through a 14-period average. Williams %R compares the current close to the absolute high and low over the period — a single strong candle can sharply change the value.
 
-![BTCUSDT daily chart with Williams %R (period 14) in the lower panel: price in the 46,648–48,144 range, %R at −38.08, highlighted with a yellow box](./assets/WPR\ BTC\ en.png)
+![BTCUSDT daily chart with Williams %R (period 14) in the lower panel: price in the 46,648–48,144 range, %R at −38.08, highlighted with a yellow box](./assets/wpr-btc-en.png)
 
 ### Divergence — Williams %R's Primary Signal
 

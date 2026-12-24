@@ -52,7 +52,7 @@ This is a systematic cleanup of dead listings in 2026, not isolated bad luck. Th
 
 The reaction window is minimal. For BLAST, announcement and execution are separated by about a day: 3 October announcement, 4 October 07:30 UTC delisting. For LYN — the same day (announcement 16 December, execution 17 December at 09:00 UTC). For AEON the window is wider — about two days. Within that time a position must be closed manually, and only if the bot delivers the event signal at all.
 
-Perps are switched off before spot. For BLAST this is visible in the dates: the perp on Bybit — 4 October, spot there — 13 October, on KuCoin — 16 October. By the time the spot pair disappears, the perp position has already been closed forcibly. The spot signal lags as an early indicator.
+Perps are switched off before spot. For BLAST this is visible in the dates: the perp on one major platform — 4 October, spot there — 13 October, on another platform — 16 October. By the time the spot pair disappears, the perp position has already been closed forcibly. The spot signal lags as an early indicator.
 
 The contract is removed from trading bots and copy trading. After delisting the instrument disappears from the execution contour: the bot methodologically loses control of the position, because there is nothing left to control. This is not a logic error — it is a broken link between the strategy and the market.
 
@@ -62,7 +62,7 @@ A stop-loss does not protect here. Forced closure is executed by the exchange un
 
 When a perp is delisted, the open position is closed forcibly at the average index price 30 minutes before the delisting. The closing price is an index price, not a market price: it does not depend on where the stop was set or on the last trade in the order book.
 
-![Results card: LYN −135.68%, AEON −339.79%, BTC +6.64% vs cumulative P&L −34.90%](./assets/Delisting\ Wave\ Lyn\ Aeon\ en.png)
+![Results card: LYN −135.68%, AEON −339.79%, BTC +6.64% vs cumulative PnL −34.90%](./assets/delisting-wave-lyn-aeon-en.png)
 
 The formula for the reader: **loss on margin = spot drop × leverage**. Verification on the two positions in the card:
 
@@ -77,7 +77,7 @@ The contribution of an individual trade to the cumulative P&L is calculated as: 
 
 Public platform statistics (tradermake.money) for the window: 3 profitable months out of 5, 25% recovered from the low. This does not cancel the gap against the benchmark, but it shows the shape of the curve: drawdown and partial recovery, not a monotonic decline.
 
-![Cumulative profit over 90 days: 3 profitable months out of 5, 25% recovered from the lowest point](./assets/Cumulative\ 90\ en.png)
+![Cumulative profit over 90 days: 3 profitable months out of 5, 25% recovered from the lowest point](./assets/cumulative-90-en.png)
 
 ## What has already been done
 
@@ -93,7 +93,7 @@ Public platform statistics (tradermake.money) for the window: 3 profitable month
 
 - **Removal from Earn and margin products 4–8 weeks** before delisting. Product support is withdrawn before the contract itself.
 - **Perps are switched off before spot.** For BLAST the gap is 9 days between the perp (4 October) and spot (13 October).
-- **Synchronous cleanups across several exchanges** — a signal of a systematic process, not an isolated error. BingX on 18 December (34 pairs) and Bybit on 11/17/23 December are the same process.
+- **Synchronous cleanups across several exchanges** — a signal of a systematic process, not an isolated error. One platform on 18 December (34 pairs), others on 11/17/23 December: the same process.
 
 Monitoring checklist for the transitional pool:
 
