@@ -3,7 +3,7 @@ title: "Williams %R: range oscillator for precise entry timing in crypto"
 description: "Williams %R breakdown: a range oscillator for divergence detection and precise entry timing, and how it works as a fast confirmation filter in a layered system"
 pubDate: '2026-12-23'
 category: 'compass'
-draft: true
+draft: false
 ---
 
 ## Introduction
